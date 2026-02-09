@@ -1,0 +1,167 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1 class="brand">✓ Todo</h1>
+      <h2>{{ isLoginMode() ? 'Welcome Back' : 'Create Account' }}</h2>
+    </div>
+
+    <form class="auth-form" (submit)="submit(); $event.preventDefault()">
+      <!-- Login Form -->
+      <ng-container *ngIf="isLoginMode()">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input
+            *ngIf="!isForgotMode()"
+            type="email"
+            id="login-email"
+            [(ngModel)]="email"
+            name="email"
+            placeholder="you@example.com"
+            [disabled]="isLoading()"
+          />
+          <input
+            *ngIf="isForgotMode()"
+            type="email"
+            id="forgot-email"
+            [(ngModel)]="forgotEmail"
+            name="forgotEmail"
+            placeholder="Enter your account email"
+            [disabled]="isLoading()"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input
+            *ngIf="!isForgotMode()"
+            type="password"
+            id="login-password"
+            [(ngModel)]="password"
+            name="password"
+            placeholder="••••••••"
+            [disabled]="isLoading()"
+          />
+          <input
+            *ngIf="isForgotMode()"
+            type="password"
+            id="forgot-password"
+            [(ngModel)]="forgotPassword"
+            name="forgotPassword"
+            placeholder="New password (min 4 chars)"
+            [disabled]="isLoading()"
+          />
+        </div>
+      </ng-container>
+
+      <!-- Signup Form -->
+      <ng-container *ngIf="!isLoginMode()">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input
+              type="text"
+              id="firstName"
+              [(ngModel)]="firstName"
+              name="firstName"
+              placeholder="John"
+              [disabled]="isLoading()"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input
+              type="text"
+              id="lastName"
+              [(ngModel)]="lastName"
+              name="lastName"
+              placeholder="Doe"
+              [disabled]="isLoading()"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="signup-email">Email</label>
+          <input
+            type="email"
+            id="signup-email"
+            [(ngModel)]="signupEmail"
+            name="signupEmail"
+            placeholder="you@example.com"
+            [disabled]="isLoading()"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <input
+            type="password"
+            id="signup-password"
+            [(ngModel)]="signupPassword"
+            name="signupPassword"
+            placeholder="••••••••"
+            [disabled]="isLoading()"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="city">City</label>
+          <input
+            type="text"
+            id="city"
+            [(ngModel)]="city"
+            name="city"
+            placeholder="Your city"
+            [disabled]="isLoading()"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="contact">Contact Number</label>
+          <input
+            type="tel"
+            id="contact"
+            [(ngModel)]="contact"
+            name="contact"
+            placeholder="+1234567890"
+            [disabled]="isLoading()"
+          />
+        </div>
+      </ng-container>
+
+      <div *ngIf="message()" class="message" [class.error]="messageType() === 'error'">
+        {{ message() }}
+      </div>
+
+      <ng-container *ngIf="!isForgotMode()">
+        <button type="submit" class="submit-btn" [disabled]="isLoading()">
+          {{ isLoading() ? 'Loading...' : (isLoginMode() ? 'Log In' : 'Sign Up') }}
+        </button>
+      </ng-container>
+
+      <ng-container *ngIf="isForgotMode()">
+        <button type="button" class="submit-btn" [disabled]="isLoading()" (click)="handleForgot()">
+          {{ isLoading() ? 'Processing...' : 'Reset Password' }}
+        </button>
+      </ng-container>
+    </form>
+
+    <div class="auth-footer">
+      <p *ngIf="!isForgotMode()">
+        {{ isLoginMode() ? "Don't have an account?" : 'Already have an account?' }}
+        <button type="button" class="toggle-btn" (click)="toggleMode()" [disabled]="isLoading()">
+          {{ isLoginMode() ? 'Sign Up' : 'Log In' }}
+        </button>
+      </p>
+
+      <p *ngIf="isLoginMode() && !isForgotMode()">
+        <button type="button" class="toggle-btn" (click)="toggleForgot(true)">Forgot password?</button>
+      </p>
+
+      <p *ngIf="isForgotMode()">
+        <button type="button" class="toggle-btn" (click)="toggleForgot(false)" [disabled]="isLoading()">Back to Login</button>
+      </p>
+    </div>
+  </div>
+</div>

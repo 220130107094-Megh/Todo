@@ -1,0 +1,129 @@
+:host {
+	display: block;
+	margin-bottom: 1.5rem;
+}
+
+.todo-input-form {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	background: white;
+	padding: 1.5rem;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+	border: 1px solid #e5e7eb;
+}
+
+.form-title {
+	margin: 0;
+	padding-bottom: 0.5rem;
+	border-bottom: 2px solid #3b82f6;
+}
+
+.form-title h3 {
+	margin: 0;
+	color: #111827;
+	font-size: 1.15rem;
+}
+
+.input-group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.input-group label {
+	font-weight: 600;
+	font-size: 0.95rem;
+	color: #374151;
+}
+
+.input-group input[type="text"] {
+	padding: 0.85rem 1rem;
+	border-radius: 8px;
+	border: 2px solid #e5e7eb;
+	background: #f9fafb;
+	font-size: 1rem;
+	transition: all 0.2s;
+}
+
+.input-group input[type="text"]:focus {
+	outline: none;
+	border-color: #3b82f6;
+	background: white;
+	box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-options {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1rem;
+	padding: 1rem;
+	background: #f3f4f6;
+	border-radius: 8px;
+	border: 1px solid #d1d5db;
+}
+
+.option-group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.option-group label {
+	font-weight: 600;
+	font-size: 0.9rem;
+	color: #374151;
+}
+
+.option-group select,
+.option-group input[type="date"] {
+	padding: 0.65rem;
+	border-radius: 6px;
+	border: 2px solid #d1d5db;
+	background: white;
+	font-size: 0.95rem;
+	transition: all 0.2s;
+	cursor: pointer;
+}
+
+.option-group select:focus,
+.option-group input[type="date"]:focus {
+	outline: none;
+	border-color: #3b82f6;
+	box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.error-message {
+	padding: 0.75rem 1rem;
+	background: #fee2e2;
+	border: 1px solid #fca5a5;
+	border-radius: 6px;
+	color: #991b1b;
+	font-weight: 600;
+	font-size: 0.9rem;
+}
+
+.submit-btn {
+	padding: 0.9rem 1.5rem;
+	border-radius: 8px;
+	background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+	color: white;
+	border: none;
+	cursor: pointer;
+	font-weight: 600;
+	font-size: 0.95rem;
+	transition: all 0.2s;
+	box-shadow: 0 2px 6px rgba(59, 130, 246, 0.15);
+}
+
+.submit-btn:hover:not(:disabled) {
+	transform: translateY(-1px);
+	box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+}
+
+.submit-btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+

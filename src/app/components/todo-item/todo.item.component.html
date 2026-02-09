@@ -1,0 +1,50 @@
+<div class="todo-item" [class.completed]="todo.status === 'completed'" [class.overdue]="isOverdue()">
+  <div class="todo-main">
+    <button class="star-btn" [class.vital]="todo.isVital" (click)="toggleVital()" [title]="todo.isVital ? 'Remove vital' : 'Mark as vital'">
+      ★
+    </button>
+
+    <div class="todo-content">
+      <div class="todo-header">
+        <span class="todo-title" [class.completed]="todo.status === 'completed'">{{ todo.title }}</span>
+        <span class="todo-priority" [style.background-color]="getPriorityColor(todo.priority) + '22'" [style.color]="getPriorityColor(todo.priority)">
+          {{ todo.priority | uppercase }}
+        </span>
+      </div>
+      <div class="todo-meta">
+        <span class="due-date" [class.overdue]="isOverdue()">📅 {{ formatDate(todo.dueDate) }}</span>
+        <span class="status-badge" [class]="todo.status">{{ getStatusLabel(todo.status) }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="todo-actions">
+    <!-- For completed tasks: only show delete button -->
+    <ng-container *ngIf="todo.status === 'completed'">
+      <button class="action-btn delete" (click)="delete()">🗑️ Delete</button>
+    </ng-container>
+
+    <!-- For non-completed tasks: show workflow buttons and menu -->
+    <ng-container *ngIf="todo.status !== 'completed'">
+      <!-- Show Start button only if not started -->
+      <button *ngIf="todo.status === 'not-started'" class="action-btn start" (click)="startTask()">Start</button>
+
+      <!-- Show Complete button if in progress -->
+      <button *ngIf="todo.status === 'in-progress'" class="action-btn complete" (click)="completeTask()">Complete</button>
+
+      <!-- Delete button -->
+      <button class="action-btn delete" (click)="delete()">Delete</button>
+
+      <!-- Three-dot menu for priority -->
+      <div class="menu-container">
+        <button class="menu-btn" (click)="toggleMenu()">⋯</button>
+        <div *ngIf="showMenu()" class="menu-dropdown">
+          <button class="menu-item" (click)="setPriority('low')">🔽 Low Priority</button>
+          <button class="menu-item" (click)="setPriority('medium')">➡️ Medium Priority</button>
+          <button class="menu-item" (click)="setPriority('high')">🔺 High Priority</button>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>
+

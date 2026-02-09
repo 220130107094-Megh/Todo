@@ -1,0 +1,180 @@
+<app-notification></app-notification>
+<app-confirm-dialog></app-confirm-dialog>
+
+<ng-container *ngIf="authService.isAuthenticated(); else auth">
+  <div class="dashboard">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon">✓</span>
+        <span class="brand-name">Todo</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button 
+          (click)="setView('dashboard')"
+          [class.active]="currentView() === 'dashboard'"
+          class="nav-item"
+          title="Home">
+          <span class="icon">🏠</span>
+          <span>Home</span>
+        </button>
+        <button 
+          (click)="setView('my-task')"
+          [class.active]="currentView() === 'my-task'"
+          class="nav-item"
+          title="My Tasks">
+          <span class="icon">✓</span>
+          <span>My Task</span>
+        </button>
+      </nav>
+
+      <footer class="sidebar-footer">
+        <button (click)="logout()" class="nav-item">
+          <span class="icon">🚪</span>
+          <span>Logout</span>
+        </button>
+      </footer>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="search-bar">
+          <input type="text" placeholder="Search your task here..." (input)="onSearch($event.target.value)" [value]="searchTerm()" />
+          <button class="search-btn">🔍</button>
+        </div>
+        <div class="header-actions">
+          <button class="header-btn" title="Profile" (click)="setView('profile')">👤 {{ getCurrentUser()?.firstName }}</button>
+        </div>
+      </header>
+
+      <!-- Dashboard View -->
+      <div *ngIf="currentView() === 'dashboard'" class="content">
+        <section class="tasks-section">
+          <h1>Welcome back, {{ getCurrentUser()?.firstName }} 👋</h1>
+          <app-todo-list [todos]="getAllTodos()" [search]="searchTerm()"></app-todo-list>
+        </section>
+
+        <aside class="stats-sidebar">
+          <div class="stat-card-header">Task Status</div>
+          <div class="stat-item">
+            <span class="stat-label">Completed</span>
+            <span class="stat-value completed">{{ todoService.completedPercentage() }}%</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">In Progress</span>
+            <span class="stat-value in-progress">{{ todoService.inProgressPercentage() }}%</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Not Started</span>
+            <span class="stat-value not-started">{{ todoService.notStartedPercentage() }}%</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- My Tasks View -->
+      <div *ngIf="currentView() === 'my-task'" class="content">
+        <section class="tasks-section">
+          <h1>Today's Tasks 📅</h1>
+          <div *ngIf="getTodaysTodos().length === 0" class="empty-state">
+            <p>No tasks for today. Great job! 🎉</p>
+          </div>
+          <div *ngIf="getTodaysTodos().length > 0" class="todo-card">
+            <div class="card-header">
+              <h2>Tasks for Today</h2>
+              <span class="task-count">{{ getTodaysTodos().length }} tasks</span>
+            </div>
+            <div class="card-content">
+              <div *ngFor="let todo of getTodaysTodos()" class="todo-item">
+                <span class="star-btn" [class.vital]="todo.isVital" (click)="todoService.toggleVital(todo.id)">⭐</span>
+                <div class="todo-content">
+                  <h3>{{ todo.title }}</h3>
+                  <div class="todo-meta">
+                    <span class="priority-badge" [ngClass]="'priority-' + todo.priority">{{ todo.priority }}</span>
+                    <span class="status-badge" [ngClass]="'status-' + todo.status">{{ todo.status }}</span>
+                  </div>
+                </div>
+                <div class="todo-actions">
+                  <button *ngIf="todo.status === 'not-started'" class="action-btn start" (click)="todoService.updateStatus(todo.id, 'in-progress')">Start</button>
+                  <button *ngIf="todo.status === 'in-progress'" class="action-btn complete" (click)="todoService.updateStatus(todo.id, 'completed')">Complete</button>
+                  <button class="action-btn delete" (click)="todoService.deleteTodo(todo.id)">Delete</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="stats-sidebar">
+          <div class="stat-card-header">Today's Progress</div>
+          <div class="stat-item">
+            <span class="stat-label">Total</span>
+            <span class="stat-value">{{ getTodaysTodos().length }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Completed Today</span>
+            <span class="stat-value completed">{{ todaysCompleted() }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">In Progress</span>
+            <span class="stat-value in-progress">{{ todaysInProgress() }}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Not Started</span>
+            <span class="stat-value not-started">{{ todaysNotStarted() }}</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Profile View -->
+      <div *ngIf="currentView() === 'profile'" class="content">
+        <section class="tasks-section">
+          <div class="profile-card">
+            <h2>Profile</h2>
+
+            <form (submit)="$event.preventDefault(); saveProfile(firstName.value, lastName.value, city.value, contact.value, password.value)">
+              <div class="form-row">
+                <label>First Name</label>
+                <input #firstName type="text" [value]="getCurrentUser()?.firstName" />
+              </div>
+
+              <div class="form-row">
+                <label>Last Name</label>
+                <input #lastName type="text" [value]="getCurrentUser()?.lastName" />
+              </div>
+
+              <div class="form-row">
+                <label>Email</label>
+                <input type="email" [value]="getCurrentUser()?.email" disabled />
+              </div>
+
+              <div class="form-row">
+                <label>City</label>
+                <input #city type="text" [value]="getCurrentUser()?.city" />
+              </div>
+
+              <div class="form-row">
+                <label>Contact</label>
+                <input #contact type="text" [value]="getCurrentUser()?.contact" />
+              </div>
+
+              <div class="form-row">
+                <label>New Password (optional)</label>
+                <input #password type="password" placeholder="Leave blank to keep current" />
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="save-btn">Save</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</ng-container>
+
+<ng-template #auth>
+  <app-auth></app-auth>
+</ng-template>
